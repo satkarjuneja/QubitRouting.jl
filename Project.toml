@@ -1,6 +1,6 @@
 name = "QubitRouting"
 uuid = "ff025b8a-c0c2-4992-9b9f-2a8cbbdadf75"
-version = "1.0.0-DEV"
+version = "0.1.0"
 authors = ["satkarjuneja <satkarjuneja@gmail.com> and contributors"]
 
 [deps]
