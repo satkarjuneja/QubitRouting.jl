@@ -1,9 +1,13 @@
 name = "QubitRouting"
 uuid = "ff025b8a-c0c2-4992-9b9f-2a8cbbdadf75"
-authors = ["satkarjuneja <satkarjuneja@gmail.com> and contributors"]
 version = "1.0.0-DEV"
+authors = ["satkarjuneja <satkarjuneja@gmail.com> and contributors"]
+
+[deps]
+Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
 
 [compat]
+Graphs = "1.15.0"
 julia = "1.10"
 
 [extras]
