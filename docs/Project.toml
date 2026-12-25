@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+QubitRouting = "ff025b8a-c0c2-4992-9b9f-2a8cbbdadf75"
+
+[sources]
+QubitRouting = {path = ".."}
