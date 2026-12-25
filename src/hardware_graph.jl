@@ -1,5 +1,5 @@
-struct Hardware_Graph
+struct HardwareGraph
     graph::SimpleGraph{Int}
 end
 
-line(n) = Hardware_Graph(path_graph(n))
+line(n) = HardwareGraph(path_graph(n))

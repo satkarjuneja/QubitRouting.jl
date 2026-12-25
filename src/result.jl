@@ -1,4 +1,8 @@
-struct RoutingResult
+
+abstract type AbstractMapper end
+
+
+struct RoutingMap
     circuit::Circuit
     initial::Vector{Int}   # initial[logical] = physical
     final::Vector{Int}

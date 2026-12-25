@@ -1,11 +1,9 @@
 # maps iᵗʰ logical qubit to iᵗʰ physical qubit
 
-abstract type AbstractRouter end
 
-struct IdentityRouter <: AbstractRouter end
+struct IdentityMapper <: AbstractMapper end
 
-# maps logical qubit i to physical qubit i
-function route(circuit::Circuit, hgraph::Hardware_Graph, ::IdentityRouter)
+function initial_mapping(circuit::Circuit, hgraph::HardwareGraph, ::IdentityMapper)
     n = nv(hgraph.graph)
     circuit.number_of_qubits <= n ||
         throw(ArgumentError("circuit needs more qubits than the chip has"))
@@ -21,5 +19,5 @@ function route(circuit::Circuit, hgraph::Hardware_Graph, ::IdentityRouter)
     end
 
     mapping = collect(1:circuit.number_of_qubits)
-    return RoutingResult(Circuit(n, copy(circuit.gates)), mapping, copy(mapping), 0)
+    return RoutingMap(Circuit(n, copy(circuit.gates)), mapping, copy(mapping), 0)
 end
