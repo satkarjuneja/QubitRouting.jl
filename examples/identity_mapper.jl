@@ -1,11 +1,11 @@
-# Example: routing a circuit with IdentityRouter.
+# Example: mapping a circuit with IdentityMapper.
 using QubitRouting
 
-# A chip with 4 qubits connected in a line: 1 — 2 — 3 — 4
+# 4 qubits connected in a line: 1 — 2 — 3 — 4
 chip = line(4)
 
 # A circuit that prepares a 4-qubit GHZ state. Every two-qubit gate acts on
-# neighbouring qubits, so it already fits the line chip without any SWAPs.
+# neighbouring qubits, so the identity layout already fits the line chip.
 ghz = Circuit(4, [
     Gate(:h,  (1,)),
     Gate(:cx, (1, 2)),
@@ -13,26 +13,20 @@ ghz = Circuit(4, [
     Gate(:cx, (3, 4)),
 ])
 
-result = route(ghz, chip, IdentityRouter())
-
-println("Routed circuit:")
-for g in result.circuit.gates
-    println("  ", g.name, " ", g.qubit_ids)
-end
-println("Initial layout (logical => physical): ", result.initial)
-println("Final layout   (logical => physical): ", result.final)
-println("SWAPs inserted: ", result.swaps)
+result = initial_mapping(ghz, chip, IdentityMapper())
+show_mapping(result, chip)
 
 
 # Example 2
 
-# IdentityRouter never inserts SWAPs, so a gate between two qubits that are
-# not connected on the chip is rejected.
+# gate between two qubits that are not connected on the chip is rejected.
 far = Circuit(4, [Gate(:cx, (1, 4))])
 
 try
-    route(far, chip, IdentityRouter())
+    initial_mapping(far, chip, IdentityMapper())
 catch err
-    err isa ArgumentError || rethrow()
-    println("\nCould not route `cx 1 4` on a line: ", err.msg)
+    if !(err isa ArgumentError)
+        rethrow()
+    end
+    println("\nCould not map `cx 1 4` on a line: ", err.msg)
 end
