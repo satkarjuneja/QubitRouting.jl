@@ -1,13 +1,20 @@
 
 abstract type AbstractMapper end
-
+abstract type AbstractRouter end
 
 struct RoutingMap
     circuit::Circuit
     initial::Vector{Int}   # initial[logical] = physical
     final::Vector{Int}
+end
+
+struct RoutingResult
+    circuit::Circuit
+    initial::Vector{Int}   # initial[logical] = physical
+    final::Vector{Int}     # including swaps
     swaps::Int
 end
+
 
 # prints the layout and the mapped circuit, and marks the two-qubit gates whose
 # qubits are not neighbours on the chip (those still need routing)

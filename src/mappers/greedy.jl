@@ -3,50 +3,7 @@
 
 struct GreedyMapper <: AbstractMapper end
 
-# returns the shortest path from source to target (both included)
-# returns an empty vector if target cannot be reached
 
-# function bfs_circuit(hgraph::HardwareGraph, source::Int, target::Int)
-#     n = nv(hgraph.graph)
-
-#     visited = fill(false, n)
-#     parent = fill(0, n)      # parent[v] is the node we came from to reach v
-
-#     queue = Int[]
-#     push!(queue, source)
-#     visited[source] = true
-
-#     while !isempty(queue)
-#         u = popfirst!(queue)
-
-#         if u == target
-#             break
-#         end
-
-#         for v in neighbors(hgraph.graph, u)
-#             if !visited[v]
-#                 visited[v] = true
-#                 parent[v] = u
-#                 push!(queue, v)
-#             end
-#         end
-#     end
-
-#     if !visited[target]
-#         return Int[]
-#     end
-
-#     # walk back from target to source using parent, then reverse
-#     path = Int[]
-#     node = target
-#     while node != source
-#         push!(path, node)
-#         node = parent[node]
-#     end
-#     push!(path, source)
-
-#     return reverse(path)
-# end
 
 # returns the free physical qubit closest to `start` (a free neighbour if there
 # is one), or 0 if no free qubit can be reached from `start`
@@ -169,5 +126,5 @@ function initial_mapping(circuit::Circuit, hgraph::HardwareGraph, ::GreedyMapper
         push!(gates, Gate(g.name, physical_ids, g.params))
     end
 
-    return RoutingMap(Circuit(n, gates), layout, copy(layout), 0)
+    return RoutingMap(Circuit(n, gates), layout, copy(layout))
 end

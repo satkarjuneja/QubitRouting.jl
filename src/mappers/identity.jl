@@ -19,5 +19,5 @@ function initial_mapping(circuit::Circuit, hgraph::HardwareGraph, ::IdentityMapp
     end
 
     mapping = collect(1:circuit.number_of_qubits)
-    return RoutingMap(Circuit(n, copy(circuit.gates)), mapping, copy(mapping), 0)
+    return RoutingMap(Circuit(n, copy(circuit.gates)), mapping, copy(mapping))
 end
