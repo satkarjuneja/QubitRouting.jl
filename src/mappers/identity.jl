@@ -1,6 +1,8 @@
-# maps iᵗʰ logical qubit to iᵗʰ physical qubit
+"""
+    IdentityMapper()
 
-
+Puts logical qubit `i` on physical qubit `i`.
+"""
 struct IdentityMapper <: AbstractMapper end
 
 function initial_mapping(circuit::Circuit, hgraph::HardwareGraph, ::IdentityMapper)

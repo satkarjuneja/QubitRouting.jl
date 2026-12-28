@@ -4,8 +4,11 @@ using QubitRouting
 makedocs(
     sitename = "QubitRouting.jl",
     modules = [QubitRouting],
-    pages = ["Home" => "index.md"],
-    warnonly = [:missing_docs],   # most names have no docstrings yet
+    pages = [
+        "Home" => "index.md",
+        "Mappers and routers" => "usage.md",
+        "API" => "api.md",
+    ],
 )
 
 # only does anything on GitHub Actions; skipped when building locally

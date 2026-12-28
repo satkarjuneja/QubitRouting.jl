@@ -1,6 +1,8 @@
-# greedily places logical qubits on the chip as it encounters gates, so that
-# qubits which interact early end up next to each other
+"""
+    GreedyMapper()
 
+Places qubits gate by gate, putting each one next to the qubit it first interacts with.
+"""
 struct GreedyMapper <: AbstractMapper end
 
 

@@ -1,3 +1,8 @@
+"""
+    GreedyRouter()
+
+For each two-qubit gate on non-neighbours, swaps the first qubit along the shortest path until it is next to the second.
+"""
 struct GreedyRouter <: AbstractRouter end
 
 function bfs_circuit(hgraph::HardwareGraph, source::Int, target::Int)
