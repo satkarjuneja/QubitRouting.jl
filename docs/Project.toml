@@ -4,3 +4,6 @@ QubitRouting = "ff025b8a-c0c2-4992-9b9f-2a8cbbdadf75"
 
 [sources]
 QubitRouting = {path = ".."}
+
+[compat]
+Documenter = "1.20.0"
